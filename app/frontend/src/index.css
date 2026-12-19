@@ -140,3 +140,129 @@ html.lenis body {
         animation: none;
     }
 }
+
+
+/* Responsive layout refinements for phones, tablets and wide screens */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    width: 100%;
+    min-width: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img, video, canvas, iframe {
+    max-width: 100%;
+}
+
+#developer-studio {
+    width: 100%;
+    max-width: 1280px !important;
+    padding-left: clamp(12px, 3vw, 32px) !important;
+    padding-right: clamp(12px, 3vw, 32px) !important;
+}
+
+#developer-studio > div {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#developer-studio textarea,
+#developer-studio input,
+#studio-ai textarea,
+#studio-ai input,
+#studio-ai button {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#studio-ai {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#studio-ai a,
+#studio-ai button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    white-space: normal;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    #developer-studio {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    #developer-studio > div {
+        padding: 14px !important;
+        border-radius: 12px !important;
+    }
+
+    #developer-studio h2 {
+        font-size: clamp(21px, 6vw, 26px) !important;
+        line-height: 1.2;
+    }
+
+    #developer-studio textarea,
+    #developer-studio input,
+    #studio-ai textarea,
+    #studio-ai input {
+        width: 100% !important;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    #developer-studio button,
+    #studio-ai button,
+    #studio-ai a {
+        max-width: 100%;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    #developer-studio iframe {
+        height: 220px !important;
+    }
+
+    #studio-ai > div:last-of-type {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #studio-ai > div:last-of-type input {
+        flex: 1 1 100%;
+    }
+
+    section[id] {
+        scroll-margin-top: 84px;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+    #developer-studio {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    #developer-studio > div {
+        padding: 22px !important;
+    }
+}
+
+@media (min-width: 1440px) {
+    #developer-studio {
+        max-width: 1360px !important;
+    }
+}
