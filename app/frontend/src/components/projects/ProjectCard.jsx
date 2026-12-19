@@ -7,13 +7,15 @@ const track = (e) => {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 };
 
-export const ProjectCard = ({ project, delay }) => (
+export const ProjectCard = ({ project, delay, onOpen }) => (
   <Reveal delay={delay} className={project.span}>
-    <a
-      href={project.href}
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open ${project.title} demo`}
       onMouseMove={track}
       data-testid={`project-card-${project.id}`}
-      className="spotlight group block h-full overflow-hidden rounded-3xl border border-white/10 bg-[var(--bg2)] p-3 transition-colors duration-500 hover:border-[var(--cyan)]/30"
+      className="spotlight group block h-full w-full text-left overflow-hidden rounded-3xl border border-white/10 bg-[var(--bg2)] p-3 transition-colors duration-500 hover:border-[var(--cyan)]/30"
     >
       <div className="relative h-64 overflow-hidden rounded-2xl sm:h-80 lg:h-96 [clip-path:inset(0_round_1rem)] transition-[clip-path] duration-700 group-hover:[clip-path:inset(10px_round_1.4rem)]">
         <img
@@ -39,6 +41,6 @@ export const ProjectCard = ({ project, delay }) => (
           <ArrowUpRight size={20} />
         </span>
       </div>
-    </a>
+    </button>
   </Reveal>
 );
