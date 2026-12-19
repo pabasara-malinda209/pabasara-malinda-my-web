@@ -1,7 +1,7 @@
 import React,{useState} from "react";
 export default function StudioAI({code,setCode,setPreview}) {
  const [prompt,P]=useState(""),[repo,R]=useState(""),[path,F]=useState("index.html"),[file,S]=useState(null),[busy,B]=useState(false),[msg,M]=useState("");
- const endpoint="/.netlify/functions/studio";
+ const endpoint="/api/studio";
  async function call(action,data){const res=await fetch(endpoint+"?action="+action,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const d=await res.json();if(!res.ok)throw Error(d.error||"Request failed");return d;}
  async function run(fn){B(true);M("");try{await fn();}catch(e){M(e.message);}finally{B(false);}}
  const btn={padding:"9px 14px",border:"1px solid #526077",borderRadius:8,background:"#17243a",color:"white",cursor:"pointer"};
