@@ -5,7 +5,7 @@ export const PROFILE = {
   lastName: "Malinda",
   role: "Web Developer",
   tagline: "Bot Developer",
-  age: "16",
+  age: "17",
   base: "Nittambuwa, Sri Lanka",
   timezone: "Asia/Colombo",
   status: "Available for freelance",
