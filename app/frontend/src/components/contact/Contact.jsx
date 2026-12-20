@@ -40,6 +40,7 @@ export const Contact = () => {
             <a href={`mailto:${PROFILE.email}`} className="mt-8 inline-flex items-center gap-2 font-display text-2xl font-bold transition-colors hover:text-[var(--cyan)] sm:text-3xl" data-testid="contact-email-link">
               {PROFILE.email} <ArrowUpRight size={22} />
             </a>
+            <a href="tel:0764021823" className="mt-4 flex items-center gap-2 font-display text-2xl font-bold transition-colors hover:text-[var(--cyan)] sm:text-3xl" data-testid="contact-phone-link">076 402 1823 <ArrowUpRight size={22} /></a>
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-7">
             <form onSubmit={submit} className="space-y-6" data-testid="contact-form">
