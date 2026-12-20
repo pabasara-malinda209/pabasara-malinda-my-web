@@ -1,4 +1,3 @@
-import DeveloperStudio from "@/components/studio/DeveloperStudio";
 import { Toaster } from "sonner";
 import { useLenis } from "@/hooks/useLenis";
 import { Navbar } from "@/components/layout/Navbar";
@@ -23,7 +22,6 @@ function App() {
         <SkillsMarquee />
         <Projects />
         <GameSection />
-        <DeveloperStudio />
         <Contact />
       </main>
       <Footer />
