@@ -305,3 +305,21 @@ pre { max-width: 100%; overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+/* Fit the hero heading to the actual viewport, including narrow phones. */
+[data-testid="hero-title"] {
+  font-size: clamp(2.5rem, 15vw, 15.5rem) !important;
+  line-height: 0.95;
+  max-width: 100%;
+}
+[data-testid="hero-title"] > span { max-width: 100%; }
+@media (max-width: 767px) {
+  [data-testid="hero-title"] > span { padding-left: 0 !important; }
+  [data-testid="hero-section"] > div:last-child {
+    justify-content: flex-end;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 1024px) {
+  [data-testid="hero-title"] { font-size: clamp(6rem, 14vw, 15.5rem) !important; }
+}
