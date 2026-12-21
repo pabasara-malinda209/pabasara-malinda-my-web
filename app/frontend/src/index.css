@@ -266,3 +266,42 @@ img, video, canvas, iframe {
         max-width: 1360px !important;
     }
 }
+
+/* Responsive layout: mobile, tablet and desktop */
+#root { width: 100%; min-width: 0; }
+main, main > section { min-width: 0; }
+section[id] { scroll-margin-top: 90px; }
+img, video { height: auto; }
+pre { max-width: 100%; overflow-x: auto; }
+[data-testid="navbar"] { padding-top: max(12px, env(safe-area-inset-top)); }
+[data-testid="nav-mobile-menu"] {
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+[data-testid="nav-mobile-menu"] button { min-height: 44px; }
+@media (max-width: 767px) {
+  [data-testid="hero-section"] { min-height: 100svh; }
+  [data-testid="hero-section"] > div:last-child {
+    padding: 100px 16px 28px;
+    min-height: 100svh;
+  }
+  [data-testid="hero-intro"] { font-size: 15px; }
+  [data-testid="navbar"] nav { padding: 8px 12px; }
+  main section { max-width: 100%; }
+  main section > div { min-width: 0; }
+  input, textarea, select { max-width: 100%; font-size: 16px; }
+  button { touch-action: manipulation; }
+}
+@media (min-width: 768px) {
+  [data-testid="hero-section"] > div:last-child {
+    padding-left: clamp(32px, 5vw, 80px);
+    padding-right: clamp(32px, 5vw, 80px);
+  }
+}
+@media (min-width: 1024px) {
+  [data-testid="navbar"] nav { max-width: 1440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
